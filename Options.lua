@@ -6,7 +6,7 @@ local C = UI.C
 local MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\"
 
 local kit = UI:New({ name = "FreeQoLOptions", title = "Free QoL", sub = "Quality of life", addon = ADDON,
-                     icon = MEDIA .. "icon", circle = MEDIA .. "circle", shadow = MEDIA .. "shadow", w = 860, h = 560 })
+                     icon = MEDIA .. "icon", circle = MEDIA .. "circle", shadow = MEDIA .. "shadow", w = 860, h = 700 })
 kit.o.tabs = { { "main", "Helpers" }, { "profiles", "Profiles" } }
 
 local function P() return ns.P() end
@@ -35,6 +35,13 @@ local function Build()
     kit:Hint(p, "Hold Shift while opening a merchant to do neither.", RX, kit:Y(5) + 4, COLW)
     kit:Caption(p, "Duels", RX, kit:Y(6))
     kit:SwitchRow(p, "Decline duel requests", RX, kit:Y(7), COLW, Get("declineDuels"), Set("declineDuels"))
+
+    kit:Caption(p, "Quests", LX, kit:Y(10))
+    kit:SwitchRow(p, "Gold coin on the most valuable reward", LX, kit:Y(11), COLW, Get("bestReward"), Set("bestReward"))
+    kit:SwitchRow(p, "Accept and hand in quests by themselves", LX, kit:Y(12), COLW, Get("autoQuests"), Set("autoQuests"))
+    kit:Hint(p, "Hold Shift when talking to the NPC to do it yourself. A reward with several choices is always left to you.", LX, kit:Y(13) + 4, COLW)
+    kit:Caption(p, "Resurrection", RX, kit:Y(10))
+    kit:SwitchRow(p, "Accept resurrections out of combat", RX, kit:Y(11), COLW, Get("autoResurrect"), Set("autoResurrect"))
 
     -- profiles (same page as the other Free addons)
     local pp = pages.profiles

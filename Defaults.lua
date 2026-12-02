@@ -16,4 +16,8 @@ ns.DEFAULTS = {
     durabilityAt = 20,        -- percent
 
     declineDuels = false,     -- decline duel requests by themselves
+
+    bestReward = true,        -- gold coin on the quest reward that sells for the most
+    autoQuests = false,       -- accept and hand in quests by themselves (hold Shift to do it yourself)
+    autoResurrect = false,    -- accept a resurrection out of combat (not in battlegrounds)
 }

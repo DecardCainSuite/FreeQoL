@@ -95,3 +95,9 @@ eq("sale reported", found, true)
 eq("no runtime error", #(FreeQoLDB.errors or {}), 0)
 for _, e in ipairs(FreeQoLDB.errors or {}) do io.write("  error: " .. e.where .. ": " .. e.msg .. "\n") end
 io.write(string.format("%d passed, %d failed\n", pass, fail))
+pass, fail = 0, 0
+local b, m = ns.BestReward({ { value = 100 }, { value = 350 }, { value = 200 } })
+eq("best reward", b, 2); eq("none missing", m, false)
+local b2, m2 = ns.BestReward({ { value = 100 }, { value = nil } })
+eq("best known", b2, 1); eq("missing flagged", m2, true)
+io.write(string.format("0.2: %d passed, %d failed\n", pass, fail))

@@ -3,7 +3,7 @@
 ## Notes: Small helpers for WoW Forever: new spell ranks replace the old ones on your bars, automatic repair and junk selling, low durability warning, decline duels. /fqol
 ## Category: Miscellaneous
 ## Author: DecardCain
-## Version: 0.1.0
+## Version: 0.2.0
 ## IconTexture: Interface\AddOns\FreeQoL\Media\icon
 ## OptionalDeps: FreeHub, LibSharedMedia-3.0, SharedMediaAdditionalFonts
 ## SavedVariables: FreeQoLDB
@@ -22,5 +22,6 @@ Uprank.lua
 Merchant.lua
 Durability.lua
 Duels.lua
+Quests.lua
 Options.lua
 Minimap.lua
