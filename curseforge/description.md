@@ -10,7 +10,12 @@
 
 ## Gallery (title — description)
 
-(to make from in-game screenshots)
+1. `images/fqol_1.png` — **Free QoL** — Small things WoW Forever players do by hand every day, done for you. Each one can be turned off.
+2. `images/fqol_2.png` — **New ranks, on your bars** — When you or your pet learn a higher rank, every lower rank of that spell on your bars is replaced, and one chat line says so.
+3. `images/fqol_3.png` — **Merchants, handled** — Repairs everything (with guild money when your guild allows it), then sells grey items.
+4. `images/fqol_4.png` — **Durability and duels** — A line when your equipment falls under your chosen percentage, a warning when an item breaks.
+
+The slides have dashed frames waiting for screenshots: see `curseforge/shots/README.md`, then run `python3 curseforge/build_gallery.py` from the repo root.
 
 ---
 

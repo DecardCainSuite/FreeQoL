@@ -1,0 +1,13 @@
+{ "addon": "FreeQoL", "name": "Free QoL", "prefix": "fqol", "slides": [
+  { "text": "Small things WoW Forever players do by hand every day, done for you. Each one can be turned off.",
+    "bullets": ["New **spell ranks** replace the old ones on your bars", "**Repair** and **sell junk** at every merchant", "Durability warnings", "Decline duels if you like"],
+    "shots": [ { "id": "hero", "what": "The Free QoL options page (inside Free Hub)", "tag": "One switch per helper" } ] },
+  { "title": "New ranks, on your bars", "text": "When you or your pet learn a higher rank, every lower rank of that spell on your bars is replaced, and one chat line says so.",
+    "bullets": ["A lower rank placed on purpose stays", "Waits for the end of a fight", "`/fqol uprank` checks your bars now"],
+    "shots": [ { "id": "uprank", "what": "Chat after a trainer visit: \"[Fireball] (Rank 5) now on 2 action slots\"", "tag": "After the trainer" } ] },
+  { "title": "Merchants, handled", "text": "Repairs everything (with guild money when your guild allows it), then sells grey items.",
+    "bullets": ["Says who paid and what the junk brought", "Hold **Shift** while opening to skip", "Retries when the game drops a sale"],
+    "shots": [ { "id": "merchant", "what": "Chat lines at a vendor: \"repaired for 1g 20s\", \"sold junk for 45s\"", "tag": "Repair + junk" } ] },
+  { "title": "Durability and duels", "text": "A line when your equipment falls under your chosen percentage, a warning when an item breaks.",
+    "bullets": ["20% by default", "Decline duel requests by themselves (off by default)"],
+    "shots": [ { "id": "durability", "what": "The durability warning in chat" } ] } ] }
