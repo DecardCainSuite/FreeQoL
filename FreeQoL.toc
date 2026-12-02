@@ -4,6 +4,7 @@
 ## Category: Miscellaneous
 ## Author: DecardCain
 ## Version: 0.2.0
+## X-Curse-Project-ID: 1847088
 ## IconTexture: Interface\AddOns\FreeQoL\Media\icon
 ## OptionalDeps: FreeHub, LibSharedMedia-3.0, SharedMediaAdditionalFonts
 ## SavedVariables: FreeQoLDB
