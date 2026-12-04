@@ -1,3 +1,8 @@
+## Free QoL 0.2.2
+
+- **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).
+- **Windows in combat**: the options window closes when a fight starts and opens again when it ends (open in a fight, it could not be closed and Escape only emptied it).
+
 ## Free QoL 0.2.1
 
 - **Faster auto loot** (new page Loot): every item is taken at once when the loot is ready, before the loot window is drawn, as Faster Loot and Leatrix Plus do. Delay between corpses 0.1–0.3 s; hold the auto-loot key (Shift) to loot by hand.

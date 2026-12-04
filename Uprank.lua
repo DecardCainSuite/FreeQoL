@@ -68,7 +68,7 @@ local function Known()
     db.account = db.account or {}
     db.account.ranks = db.account.ranks or {}
     local LFP = LibStub("LibFreeProfiles-1.0", true)
-    local key = (LFP and LFP.CharKey and LFP.CharKey()) or UnitName("player") or "?"
+    local key = (LFP and LFP.CharKey and LFP.CharKey()) or (LFP and LFP.FullName and LFP.FullName()) or UnitName("player") or "?"
     local k = db.account.ranks[key] or { player = {}, pets = {} }
     db.account.ranks[key] = k
     return k
