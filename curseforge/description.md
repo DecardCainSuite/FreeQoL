@@ -29,6 +29,10 @@ Small things WoW Forever players do by hand every day, done for you. Each one ca
 
 When you (or your pet) learn a higher rank of a spell, every lower rank of that spell on your action bars is replaced by the new one, with a chat line per spell. Only a spell whose best rank just changed is swapped: a lower rank you put on a bar on purpose stays. It waits for the end of a fight. `/fqol uprank` checks your bars now.
 
+## Faster auto loot
+
+With the game's auto loot, every item is taken at once, before the loot window is even drawn. Hold the auto-loot key (Shift) to loot by hand. Optional: no "Bind on Pickup" question when you loot alone.
+
 ## Merchants
 
 - Repairs everything, with your guild's money when your guild allows it (and says who paid).

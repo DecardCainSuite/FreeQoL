@@ -1,7 +1,7 @@
 <p align="center"><img src="curseforge/images/FreeQoL-logo-400.png" width="120" alt="Free QoL logo"></p>
 <h1 align="center">Free QoL</h1>
 <p align="center">Small helpers for WoW Forever: new spell ranks replace the old ones on your bars, automatic repair and junk selling, durability warnings, decline duels.</p>
-<p align="center">version <b>0.2.0</b> · WoW Forever (1.60.1) · <code>/fqol</code></p>
+<p align="center">version <b>0.2.1</b> · WoW Forever (1.60.1) · <code>/fqol</code></p>
 
 
 Small things WoW Forever players do by hand every day, done for you. Each one can be turned off.
