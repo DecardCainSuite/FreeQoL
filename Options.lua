@@ -8,7 +8,7 @@ local MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\"
 local kit = UI:New({ name = "FreeQoLOptions", title = "Free QoL", sub = "Quality of life", addon = ADDON,
                      icon = MEDIA .. "icon", circle = MEDIA .. "circle", shadow = MEDIA .. "shadow", w = 780, h = 600,
                      nav = {
-                         { "Helpers", { { "ranks", "Spell ranks" }, { "merchants", "Merchants" }, { "gear", "Durability and duels" },
+                         { "Helpers", { { "ranks", "Spell ranks" }, { "loot", "Loot" }, { "merchants", "Merchants" }, { "gear", "Durability and duels" },
                                         { "quests", "Quests and resurrection" } } },
                          { false, { { "profiles", "Profiles" } } },
                      } })
@@ -26,6 +26,20 @@ local function Build()
     c:Switch("Pet spells too", Get("uprankPet"), Set("uprankPet"))
     c:Switch("Say it in chat", Get("uprankReport"), Set("uprankReport"))
     c:Hint("Only a spell whose best rank just changed is swapped: a lower rank you put on a bar on purpose stays. Waits for the end of a fight. /fqol uprank checks now.", true)
+
+    c = kit:Column(pages.loot)
+    c:Section("Faster auto loot")
+    c:Switch("Take all the loot at once", Get("fastLoot"), Set("fastLoot"))
+    c:Slider("Delay between corpses (s)", Get("fastLootDelay"), function(v) P().fastLootDelay = math.floor(v * 10 + 0.5) / 10 end, { lo = 0.1, hi = 0.3, step = 0.1, min = 0.1, max = 0.3 })
+    c:Switch("Turn the game's auto loot on", Get("autoLootCVar"), function(v)
+        P().autoLootCVar = v
+        if v and SetCVar then pcall(SetCVar, "autoLootDefault", "1") end
+        kit:Refresh()
+    end)
+    c:Hint("Works with the game's auto loot: the items are taken before the loot window is drawn. Hold the auto-loot key (Shift) to loot by hand. Lower delays are faster but may miss items; 0.3 is the safe value.", true)
+    c:Section("Warnings")
+    c:Switch("No \"Bind on Pickup\" question when alone", Get("skipBindConfirm"), Set("skipBindConfirm"))
+    c:Hint("Only when you are not in a group.", true)
 
     c = kit:Column(pages.merchants)
     c:Section("Merchants")

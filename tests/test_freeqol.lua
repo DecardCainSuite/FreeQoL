@@ -101,3 +101,28 @@ eq("best reward", b, 2); eq("none missing", m, false)
 local b2, m2 = ns.BestReward({ { value = 100 }, { value = nil } })
 eq("best known", b2, 1); eq("missing flagged", m2, true)
 io.write(string.format("0.2: %d passed, %d failed\n", pass, fail))
+
+-- 0.2.1: faster auto loot
+do
+    local pass, fail = 0, 0
+    local function eq(n, g, w) if g == w then pass = pass + 1 else fail = fail + 1; io.write("FAIL " .. n .. "\n   got:  " .. tostring(g) .. "\n   want: " .. tostring(w) .. "\n") end end
+    local ns = NS
+    eq("auto on, no key", ns.ShouldFastLoot(true, false, 10, 0, 0.3), true)
+    eq("auto on, key held", ns.ShouldFastLoot(true, true, 10, 0, 0.3), false)
+    eq("auto off, key held", ns.ShouldFastLoot(false, true, 10, 0, 0.3), true)
+    eq("auto off", ns.ShouldFastLoot(false, false, 10, 0, 0.3), false)
+    eq("too soon", ns.ShouldFastLoot(true, false, 10.1, 10, 0.3), false)
+    local looted = {}
+    GetCVarBool = function() return true end
+    IsModifiedClick = function() return false end
+    GetNumLootItems = function() return 3 end
+    LootSlot = function(i) looted[#looted + 1] = i end
+    NOW = 50000
+    FIRE("LOOT_READY")
+    eq("three slots, last first", table.concat(looted, ","), "3,2,1")
+    looted = {}
+    FIRE("LOOT_READY")
+    eq("same frame: not twice", #looted, 0)
+    eq("defaults", ns.P().fastLoot and ns.P().fastLootDelay, 0.3)
+    io.write(string.format("0.2.1 loot: %d passed, %d failed\n", pass, fail))
+end

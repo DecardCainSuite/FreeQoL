@@ -7,6 +7,11 @@ ns.DEFAULTS = {
     uprankPet = true,         -- same for the pet's spells
     uprankReport = true,      -- one chat line per spell swapped
 
+    fastLoot = true,          -- 0.2.1: take all the loot at once when auto loot applies (Faster Loot / Leatrix Plus)
+    fastLootDelay = 0.3,      -- seconds between two loots (0.1 - 0.3)
+    autoLootCVar = true,      -- switch the game's auto loot on
+    skipBindConfirm = false,  -- no "Bind on Pickup" question when looting alone
+
     repair = true,            -- repair everything at a merchant who can
     repairGuild = true,       -- with the guild's money when the guild allows it
     sellJunk = true,          -- sell grey items (hold Shift when opening the merchant to skip)

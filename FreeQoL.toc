@@ -20,6 +20,7 @@ Libs\LibFreeUI-1.0\LibFreeUI-1.0.lua
 Defaults.lua
 Core.lua
 Uprank.lua
+Loot.lua
 Merchant.lua
 Durability.lua
 Duels.lua
