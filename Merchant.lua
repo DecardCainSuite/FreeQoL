@@ -65,6 +65,9 @@ local function SellJunk()
     local function Pass()
         sweep = nil
         if not open then return Done() end
+        -- never sell in a fight, and wait while the cursor holds an item
+        if InCombatLockdown() then return Done() end
+        if CursorHasItem and CursorHasItem() then sweep = C_Timer.NewTimer(0.4, Pass); return end
         local n, _, list = Junk()
         if n == 0 then return Done() end
         if n >= last then stalls = stalls + 1; delay = math.min(1.6, delay * 2) else stalls = 0; delay = 0.4 end
@@ -119,6 +122,9 @@ ns.Module("merchant", function()
     end)
     ns.On("MERCHANT_CLOSED", function()
         open = false
+        if sweep then Done() end
+    end)
+    ns.On("PLAYER_REGEN_DISABLED", function()
         if sweep then Done() end
     end)
 end)
