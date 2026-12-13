@@ -1,3 +1,7 @@
+## Free QoL 0.3.0
+
+- **Safer junk selling**: selling stops as soon as a fight starts, and waits while an item is held on the cursor, so nothing is sold by mistake.
+
 ## Free QoL 0.2.2
 
 - **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).
