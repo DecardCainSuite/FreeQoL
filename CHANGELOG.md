@@ -1,5 +1,8 @@
 ## Unreleased
 
+- **Repair, then sell**: selling starts as soon as the repair is paid, not after a fixed delay. When the guild cannot pay, your own gold repairs what is left.
+- **Spell ranks after a talent change**: your bars are also checked when you change talents or specialisation.
+
 - **Summons** (off by default): take a summon, never in combat or when you cannot teleport; inside an instance only if you ask for it.
 - **Party invitations** (off): decline invitations from strangers; friends and guild members are always let through.
 - **Whispered invitations** (off): a whisper containing one of your keywords invites the sender, when you are alone or the leader; at most 5 invitations a minute.
