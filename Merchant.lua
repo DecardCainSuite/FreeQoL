@@ -88,6 +88,36 @@ local function SellJunk()
     Pass()
 end
 
+-- (audit, unreleased): one repair call, then wait for its debit. PLAYER_MONEY (below) settles the wait as soon as our own
+-- gold moves; a guild repair debits the guild bank, which sends no PLAYER_MONEY, so a timeout settles it instead.
+local waitRepair                 -- the settle function of the repair in progress
+local function RepairCall(guild, done)
+    local before = GetMoney()
+    RepairAllItems(guild and true or false)
+    local settled = false
+    local watch
+    local function Settle()
+        if settled then return end
+        settled = true
+        if waitRepair == watch then waitRepair = nil end
+        done(before)
+    end
+    -- only a fall in our gold settles the wait: other money changes (loot, sales) must not end it early
+    watch = function() if GetMoney() < before then Settle() end end
+    waitRepair = watch
+    C_Timer.After(1.5, Settle)
+end
+
+local function Report(start, cost, guild)
+    if not ns.P().merchantReport then return end
+    local mine = math.max(0, start - GetMoney())
+    if guild and mine < cost then
+        ns.Print("repaired for " .. ns.Coins(cost) .. (mine > 0 and (" (you paid " .. ns.Coins(mine) .. ", the guild the rest)") or " (guild funds)") .. ".")
+    else
+        ns.Print("repaired for " .. ns.Coins(cost) .. ".")
+    end
+end
+
 local function Repair(after)
     local P = ns.P()
     if not (P.repair and CanMerchantRepair and CanMerchantRepair()) then return after() end
@@ -98,18 +128,19 @@ local function Repair(after)
         if P.merchantReport then ns.Print("not enough gold to repair (" .. ns.Coins(cost) .. ").") end
         return after()
     end
-    local before = GetMoney()
-    RepairAllItems(guild and true or false)
-    -- wait for the debit, then say who paid, then sell
-    C_Timer.After(0.8, function()
-        if P.merchantReport then
-            local mine = math.max(0, before - GetMoney())
-            if guild and mine < cost then
-                ns.Print("repaired for " .. ns.Coins(cost) .. (mine > 0 and (" (you paid " .. ns.Coins(mine) .. ", the guild the rest)") or " (guild funds)") .. ".")
-            else
-                ns.Print("repaired for " .. ns.Coins(cost) .. ".")
-            end
+    local start = GetMoney()
+    RepairCall(guild, function()
+        -- (audit, unreleased): the guild could not pay (the bill is still there): repair with our own gold if we can
+        local left, can2 = GetRepairAllCost()
+        if guild and open and can2 and left and left > 0 and GetMoney() >= left and CanMerchantRepair() then
+            RepairCall(false, function()
+                Report(start, cost, guild)
+                after()
+            end)
+            return
         end
+        Report(start, cost, guild)
+        -- only now sell: the sale income must not hide who paid the repair
         after()
     end)
 end
@@ -126,5 +157,9 @@ ns.Module("merchant", function()
     end)
     ns.On("PLAYER_REGEN_DISABLED", function()
         if sweep then Done() end
+    end)
+    -- (audit, unreleased): our own repair debit has landed: sell now instead of after a fixed delay
+    ns.On("PLAYER_MONEY", function()
+        if waitRepair then waitRepair() end
     end)
 end)

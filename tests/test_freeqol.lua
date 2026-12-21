@@ -92,6 +92,30 @@ local found = false
 for _, l in ipairs(PRINTED) do if l:find("sold junk for 1s", 1, true) then found = true end end
 eq("sale reported", found, true)
 
+-- (audit, unreleased): the sale starts when our own repair debit lands, not after a fixed delay
+local function Drain() local g = 0; while #TIMERS > 0 and g < 50 do g = g + 1; table.remove(TIMERS, 1)() end end
+local function JunkOnly() BAGS = { [0] = { { quality = 0, hyperlink = "j1", stackCount = 2 } } } end
+TIMERS = {}; MONEY = 100000; SOLD = false; JunkOnly()
+IsInGuild = function() return false end
+FIRE("MERCHANT_SHOW")
+eq("repair debited", MONEY, 97500)
+FIRE("PLAYER_MONEY")
+eq("sold at the debit", SOLD, true)
+Drain()
+-- (audit, unreleased): a guild that cannot pay leaves the bill: our own gold repairs it
+TIMERS = {}; MONEY = 100000; SOLD = false; JunkOnly()
+IsInGuild = function() return true end
+CanGuildBankRepair = function() return true end
+ns.P().repairGuild = true
+RepairAllItems = function(g) REPAIRED = g; if not g then MONEY = MONEY - 2500 end end
+FIRE("MERCHANT_SHOW")
+eq("guild tried first", REPAIRED, true)
+Drain()
+eq("own gold after the guild", REPAIRED, false)
+eq("own gold paid", MONEY, 97500)
+eq("sold after the repair", SOLD, true)
+IsInGuild = function() return false end
+
 eq("no runtime error", #(FreeQoLDB.errors or {}), 0)
 for _, e in ipairs(FreeQoLDB.errors or {}) do io.write("  error: " .. e.where .. ": " .. e.msg .. "\n") end
 io.write(string.format("%d passed, %d failed\n", pass, fail))

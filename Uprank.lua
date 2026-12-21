@@ -182,6 +182,11 @@ ns.Module("uprank", function()
         if firstScan then firstScan = false; wantPlayer = true end
         wantPet = true; Queue()
     end)
+    -- (audit, unreleased): a talent or spec change does not always send SPELLS_CHANGED first: the same check runs on
+    -- these events too. ns.On registers each name with pcall, so an event unknown on this client is just skipped.
+    for _, e in ipairs({ "PLAYER_TALENT_UPDATE", "ACTIVE_TALENT_GROUP_CHANGED", "CHARACTER_POINTS_CHANGED" }) do
+        ns.On(e, function() wantPlayer = true; wantPet = true; Queue() end)
+    end
     ns.On("UNIT_PET", function(_, unit) if unit == "player" then wantPet = true; Queue() end end)
     ns.On("PET_BAR_UPDATE", function() wantPet = true; Queue() end)
     ns.On("CURSOR_CHANGED", function() if waitCursor then Flush() end end)
