@@ -63,6 +63,7 @@ GetTime = function() return NOW or 1000 end
 time = function() return NOW_T or 1700000000 end
 date = os.date
 C_Timer = { After = function(_, fn) TIMERS = TIMERS or {}; table.insert(TIMERS, fn) end, NewTicker = function() return {} end }
+StaticPopupDialogs = {}
 C_ChatInfo = { InChatMessagingLockdown = function() return LOCKDOWN or false end }
 UnitName = function() return "Decard" end
 UnitXP = function() return XP or 100 end

@@ -9,7 +9,7 @@ local kit = UI:New({ name = "FreeQoLOptions", title = "Free QoL", sub = "Quality
                      icon = MEDIA .. "icon", circle = MEDIA .. "circle", shadow = MEDIA .. "shadow", w = 780, h = 600,
                      nav = {
                          { "Helpers", { { "ranks", "Spell ranks" }, { "loot", "Loot" }, { "merchants", "Merchants" }, { "gear", "Durability and duels" },
-                                        { "quests", "Quests and resurrection" } } },
+                                        { "quests", "Quests and resurrection" }, { "requests", "Requests" }, { "auto", "Automation" } } },
                          { false, { { "profiles", "Profiles" } } },
                      } })
 -- kit.o.tabs = { { "main", "Helpers" }, { "profiles", "Profiles" } }   -- 0.2: two tabs; 0.3: side list (LibFreeUI 6)
@@ -63,6 +63,43 @@ local function Build()
     c:Hint("Hold Shift when talking to the NPC to do it yourself. A reward with several choices is always left to you.", true)
     c:Section("Resurrection")
     c:Switch("Accept resurrections out of combat", Get("autoResurrect"), Set("autoResurrect"))
+    c:Section("Quest list")
+    c:Choice(nil, { { "off", "Off" }, { "deny", "Never these" }, { "allow", "Only these" } }, Get("questListMode"), Set("questListMode"))
+    c:Input("Quest IDs (comma-separated)", Get("questIDs"), Set("questIDs"))
+    c:Hint("Used with the automation above: \"Never these\" skips the listed quests, \"Only these\" takes nothing else. Quests with several rewards stay yours.", true)
+    c:Section("Sharing")
+    c:Switch("Share accepted quests with my group", Get("shareQuests"), Set("shareQuests"))
+    c:Hint("Only when someone is in your group, and not in combat. Each quest is offered once.", true)
+
+    c = kit:Column(pages.requests)
+    c:Section("Summons")
+    c:Switch("Accept summons", Get("acceptSummons"), Set("acceptSummons"))
+    c:Switch("Also inside instances", Get("summonInInstances"), Set("summonInInstances"))
+    c:Hint("Never in combat, and never when you cannot teleport. Hold Shift to answer by yourself.", true)
+    c:Section("Party invitations")
+    c:Switch("Decline invitations from strangers", Get("blockInvites"), Set("blockInvites"))
+    c:Hint("Friends and guild members are always let through.", true)
+    c:Section("Whispered invitations")
+    c:Switch("Invite whispers that contain a keyword", Get("inviteWhispers"), Set("inviteWhispers"))
+    c:Input("Keywords (comma-separated)", Get("inviteKeywords"), Set("inviteKeywords"))
+    c:Hint("Invites only when you are alone or the group leader, not to a full group. At most 5 invitations a minute.", true)
+
+    c = kit:Column(pages.auto)
+    c:Section("Battlegrounds")
+    c:Switch("Release at once after death", Get("releaseInBG"), Set("releaseInBG"))
+    c:Hint("Only in a battleground, and never when a resurrection is offered or you can resurrect yourself.", true)
+    c:Section("Dialogs")
+    c:Switch("Type DELETE in the delete box", Get("fillDelete"), Set("fillDelete"))
+    c:Hint("Only fills the box: you still press the button.", true)
+    c:Switch("Skip cinematics and movies", Get("skipCinematics"), Set("skipCinematics"))
+    c:Section("Containers")
+    c:Switch("Open the containers listed below", Get("openContainers"), Set("openContainers"))
+    c:Input("Item IDs (comma-separated)", Get("openItemIDs"), Set("openItemIDs"))
+    c:Switch("Also every container that is not a bag", Get("openAllContainers"), Set("openAllContainers"))
+    c:Hint("Out of combat, one at a time. Bags are never opened.", true)
+    c:Section("Trainers")
+    c:Switch("Learn all button at class trainers", Get("trainerLearnAll"), Set("trainerLearnAll"))
+    c:Hint("Shows the number of spells and the total first. Never buys without your yes.", true)
 
     kit:ProfilesPage(pages.profiles, { mgr = function() return ns.profiles end, title = "Free QoL" })
 end

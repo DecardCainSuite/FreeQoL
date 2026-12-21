@@ -25,5 +25,8 @@ Merchant.lua
 Durability.lua
 Duels.lua
 Quests.lua
+Requests.lua
+Automation.lua
+Trainer.lua
 Options.lua
 Minimap.lua

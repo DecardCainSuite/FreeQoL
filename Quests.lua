@@ -73,30 +73,43 @@ end
 -- ------------------------------------------------------------ automation
 local function Skip() return IsShiftKeyDown() or not ns.P().autoQuests end
 
+-- 0.4.0: quest list. questListMode "deny" = never these quest IDs, "allow" = only these; "off" = no list.
+-- Pure: may the automation act on questID? (nil = unknown: allowed unless the list is "allow")
+function ns.QuestAllowed(p, questID)
+    local mode = p.questListMode
+    if mode == "deny" then return not (questID and ns.ParseIDSet(p.questIDs)[questID]) end
+    if mode == "allow" then return questID ~= nil and ns.ParseIDSet(p.questIDs)[questID] == true end
+    return true
+end
+local function CurrentQuest() return GetQuestID and GetQuestID() or nil end
+
 local function OnDetail()
-    if Skip() then return end
+    if Skip() or not ns.QuestAllowed(ns.P(), CurrentQuest()) then return end
     if QuestGetAutoAccept and QuestGetAutoAccept() then return end   -- the game already accepted it
     AcceptQuest()
 end
 local function OnProgress()
-    if Skip() then return end
+    if Skip() or not ns.QuestAllowed(ns.P(), CurrentQuest()) then return end
     if IsQuestCompletable() then CompleteQuest() end
 end
 local function OnComplete()
-    if Skip() then return end
+    if Skip() or not ns.QuestAllowed(ns.P(), CurrentQuest()) then return end
     local n = GetNumQuestChoices()
     if n <= 1 then GetQuestReward(n == 1 and 1 or nil) end    -- several choices: the player picks
 end
 local function OnGossip()
     if Skip() or not C_GossipInfo then return end
+    local p = ns.P()
     for _, q in ipairs(C_GossipInfo.GetActiveQuests() or {}) do
-        if q.isComplete then C_GossipInfo.SelectActiveQuest(q.questID) return end
+        if q.isComplete and ns.QuestAllowed(p, q.questID) then C_GossipInfo.SelectActiveQuest(q.questID) return end
     end
-    local avail = C_GossipInfo.GetAvailableQuests() or {}
-    if avail[1] then C_GossipInfo.SelectAvailableQuest(avail[1].questID) end
+    for _, q in ipairs(C_GossipInfo.GetAvailableQuests() or {}) do
+        if ns.QuestAllowed(p, q.questID) then C_GossipInfo.SelectAvailableQuest(q.questID) return end
+    end
 end
 local function OnGreeting()
-    if Skip() then return end
+    -- the greeting window gives no quest IDs: with a list in use, it is left to the player
+    if Skip() or ns.P().questListMode ~= "off" then return end
     for i = 1, (GetNumActiveQuests() or 0) do
         local _, complete = GetActiveTitle(i)
         if complete then SelectActiveQuest(i) return end
@@ -119,6 +132,27 @@ local function OnResurrect(_, who)
     end)
 end
 
+-- ------------------------------------------------------------ sharing (0.4.0, off by default)
+-- Read in Polestar (Compat.ShareQuest) and ForeverDungeonJournal (ShareQuestByID): the quest is selected, then
+-- QuestLogPushQuest sends it to the group. Checked first with C_QuestLog.IsPushableQuest; never in combat (Questie:
+-- QuestLogPushQuest is blocked in combat). Each quest is shared once per session.
+local shared = {}
+local function OnAccepted(_, a, b)
+    local q = type(b) == "number" and b or a
+    if type(q) ~= "number" or shared[q] or not ns.P().shareQuests then return end
+    if not (IsInGroup() and (GetNumGroupMembers() or 0) > 1) then return end
+    C_Timer.After(1, function()
+        if InCombatLockdown() or not IsInGroup() or shared[q] then return end
+        local C = C_QuestLog
+        if not (C and C.IsPushableQuest) then return end
+        local ok, pushable = pcall(C.IsPushableQuest, q)
+        if not (ok and pushable) then return end
+        shared[q] = true
+        if C.SetSelectedQuest then pcall(C.SetSelectedQuest, q) end
+        if QuestLogPushQuest then pcall(QuestLogPushQuest) end
+    end)
+end
+
 ns.Module("quests", function()
     waiter = CreateFrame("Frame")
     waiter:SetScript("OnEvent", function(self) self:UnregisterAllEvents(); ns.Safe("best reward", UpdateBest) end)
@@ -130,4 +164,5 @@ ns.Module("quests", function()
     ns.On("GOSSIP_SHOW", OnGossip)
     ns.On("QUEST_GREETING", OnGreeting)
     ns.On("RESURRECT_REQUEST", OnResurrect)
+    ns.On("QUEST_ACCEPTED", OnAccepted)
 end)
