@@ -3,5 +3,30 @@
   "file": "images/fqol_1.png",
   "title": "Free QoL",
   "text": "Small things WoW Forever players do by hand every day, done for you. Each one can be turned off."
+ },
+ {
+  "file": "images/fqol_2.png",
+  "title": "New ranks, on your bars",
+  "text": "When you or your pet learn a higher rank, every lower rank of that spell on your bars is replaced."
+ },
+ {
+  "file": "images/fqol_3.png",
+  "title": "Merchants, handled",
+  "text": "Repairs everything, with guild money when your guild allows it, then sells grey items."
+ },
+ {
+  "file": "images/fqol_4.png",
+  "title": "Requests, answered",
+  "text": "Take summons, decline strangers' invitations, invite who whispers your keyword."
+ },
+ {
+  "file": "images/fqol_5.png",
+  "title": "Quests",
+  "text": "A gold coin marks the reward that sells for the most."
+ },
+ {
+  "file": "images/fqol_6.png",
+  "title": "Automation",
+  "text": "For the clicks you never want to make again. All off by default."
  }
 ]
