@@ -11,8 +11,13 @@
 ## Gallery (title — description)
 
 1. `images/fqol_1.png` — **Free QoL** — Small things WoW Forever players do by hand every day, done for you. Each one can be turned off.
+2. `images/fqol_2.png` — **New ranks, on your bars** — When you or your pet learn a higher rank, every lower rank of that spell on your bars is replaced.
+3. `images/fqol_3.png` — **Merchants, handled** — Repairs everything, with guild money when your guild allows it, then sells grey items.
+4. `images/fqol_4.png` — **Requests, answered** — Take summons, decline strangers' invitations, invite who whispers your keyword.
+5. `images/fqol_5.png` — **Quests** — A gold coin marks the reward that sells for the most.
+6. `images/fqol_6.png` — **Automation** — For the clicks you never want to make again. All off by default.
 
-The slides have dashed frames waiting for screenshots: see `curseforge/shots/README.md`, then run `python3 curseforge/build_gallery.py` from the repo root.
+The pictures are drawn outside the game by running the addon's own code, with the game's icons and made-up characters: see `curseforge/shots/README.md`.
 
 ---
 
