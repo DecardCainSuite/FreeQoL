@@ -2,6 +2,25 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free QoL 0.4.0
+
+- **Repair, then sell**: selling starts as soon as the repair is paid, not after a fixed delay. When the guild cannot pay, your own gold repairs what is left.
+- **Spell ranks after a talent change**: your bars are also checked when you change talents or specialisation.
+- **Summons** (off by default): take a summon, never in combat or when you cannot teleport; inside an instance only if you ask for it.
+- **Party invitations** (off): decline invitations from strangers; friends and guild members are always let through.
+- **Whispered invitations** (off): a whisper containing one of your keywords invites the sender, when you are alone or the leader; at most 5 invitations a minute.
+- **Battlegrounds** (off): release at once after death, unless a resurrection is offered.
+- **DELETE typed** (off): the delete box of a rare item is filled with DELETE; you still press the button.
+- **Skip cinematics** (off): cinematics and movies are cancelled as they start.
+- **Containers** (off): open the items listed by ID, and optionally any container that is not a bag, out of combat and one at a time.
+- **Quest list** (off): never or only the listed quest IDs, with the automatic accept and hand-in.
+- **Quest sharing** (off): an accepted quest is shared with your group, once.
+- **Learn all** (off): a button at class trainers; it shows the number of spells and the total, asks first, and buys only the list you confirmed.
+
+## Free QoL 0.3.0
+
+- **Safer junk selling**: selling stops as soon as a fight starts, and waits while an item is held on the cursor, so nothing is sold by mistake.
+
 ## Free QoL 0.2.2
 
 - **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).

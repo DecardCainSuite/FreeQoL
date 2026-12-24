@@ -3,7 +3,7 @@
 ## Fields
 
 - **Project name:** Free QoL
-- **Summary:** Small helpers for WoW Forever: new spell ranks replace the old ones on your bars, automatic repair and junk selling, durability warnings, decline duels.
+- **Summary:** Small helpers for WoW Forever: new spell ranks replace the old ones on your bars, automatic repair and junk selling, durability warnings, summons, invitations, quests and cinematics.
 - **Main category:** Miscellaneous
 - **Extra categories:** Action Bars, Bags & Inventory
 - **Logo:** `images/FreeQoL-logo-1024.png` (the 400 px version is there if needed)
@@ -43,5 +43,25 @@ A chat line when your equipment falls under the percentage you choose (20% by de
 ## Duels
 
 Decline duel requests by themselves (off by default).
+
+Quests can also be accepted and handed in by themselves, except a list of quest IDs, or only that list. An accepted quest can be shared with your group.
+
+## Requests from other players
+
+Each one is off by default.
+
+- **Summons**: taken for you, never in combat; inside an instance only if you ask for it.
+- **Party invitations**: invitations from strangers are declined; friends and guild members always get through.
+- **Whispered invitations**: a whisper with one of your keywords invites its sender, when you are alone or the leader.
+
+## Automation
+
+Each one is off by default.
+
+- **Battlegrounds**: release at once after death, unless a resurrection is offered.
+- **Cinematics** and movies are skipped as they start.
+- **DELETE** is typed for you in the delete box of a rare item; you still press the button.
+- **Containers**: opens the items you list by ID, out of combat, one at a time.
+- **Learn all**: a button at class trainers with the number of spells and the total price; it asks first.
 
 Part of the **Free suite**: options open in Free Hub when it is installed.
