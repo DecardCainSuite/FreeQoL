@@ -1,3 +1,7 @@
+## Free QoL 0.4.1
+
+- **Narrower options**: rows, tabs and the side list are tighter, so the options fit in a much smaller Free Hub window.
+
 ## Free QoL 0.4.0
 
 - **Repair, then sell**: selling starts as soon as the repair is paid, not after a fixed delay. When the guild cannot pay, your own gold repairs what is left.
