@@ -25,48 +25,57 @@ The pictures are drawn outside the game by running the addon's own code, with th
 
 # Free QoL
 
-Small things WoW Forever players do by hand every day, done for you. Each one can be turned off.
+Small things I didn't want to do by hand any more.
 
-## New spell ranks on your bars
+### On from the start
 
-When you (or your pet) learn a higher rank of a spell, every lower rank of that spell on your action bars is replaced by the new one, with a chat line per spell. Only a spell whose best rank just changed is swapped: a lower rank you put on a bar on purpose stays. It waits for the end of a fight. `/fqol uprank` checks your bars now.
+**New spell ranks go on your bars.** Train a new rank and it replaces the old one. A lower rank you put there on purpose stays.
 
-## Faster auto loot
+![New ranks of Aimed Shot and Serpent Sting](https://raw.githubusercontent.com/DecardCainSuite/FreeQoL/main/curseforge/page/ranks-chat.webp)
 
-With the game's auto loot, every item is taken at once, before the loot window is even drawn. Hold the auto-loot key (Shift) to loot by hand. Optional: no "Bind on Pickup" question when you loot alone.
+**Merchants.** Repairs everything, with guild money when you are allowed to, then sells the grey items. Hold Shift to skip it.
 
-## Merchants
+![Repair and junk messages](https://raw.githubusercontent.com/DecardCainSuite/FreeQoL/main/curseforge/page/merchants-chat.webp)
 
-- Repairs everything, with your guild's money when your guild allows it (and says who paid).
-- Sells grey items and says what they brought.
-- Hold **Shift** while opening a merchant to do neither.
+**Durability.** A line in chat before something breaks.
 
-## Durability
+![Durability warning](https://raw.githubusercontent.com/DecardCainSuite/FreeQoL/main/curseforge/page/gear-chat.webp)
 
-A chat line when your equipment falls under the percentage you choose (20% by default), and a warning when an item breaks.
+Looting is faster too, and a gold coin marks the quest reward that sells for the most.
 
-## Duels
+### Off until you want them
 
-Decline duel requests by themselves (off by default).
+- Accept summons, decline invites from strangers, invite whoever whispers your keyword
+- Accept and hand in quests, share them with your group
+- Release at once in battlegrounds
+- Skip cinematics
+- Type DELETE for you (you still press the button)
+- Learn everything at the class trainer in one go
+- Decline duels
 
-Quests can also be accepted and handed in by themselves, except a list of quest IDs, or only that list. An accepted quest can be shared with your group.
+`/fqol` opens the options.
 
-## Requests from other players
+## What's new
 
-Each one is off by default.
+**0.4.2**
 
-- **Summons**: taken for you, never in combat; inside an instance only if you ask for it.
-- **Party invitations**: invitations from strangers are declined; friends and guild members always get through.
-- **Whispered invitations**: a whisper with one of your keywords invites its sender, when you are alone or the leader.
+- Lists in the options take your clicks again inside Free Hub
 
-## Automation
+**0.4.0**
 
-Each one is off by default.
+- Summons, invites, quest sharing, cinematics, containers and Learn all. They are all off until you turn them on
+- If the guild can't pay for the whole repair, your own gold covers the rest
+- Spell ranks are also checked when you change talents
 
-- **Battlegrounds**: release at once after death, unless a resurrection is offered.
-- **Cinematics** and movies are skipped as they start.
-- **DELETE** is typed for you in the delete box of a rare item; you still press the button.
-- **Containers**: opens the items you list by ID, out of combat, one at a time.
-- **Learn all**: a button at class trainers with the number of spells and the total price; it asks first.
+---
 
-Part of the **Free suite**: options open in Free Hub when it is installed.
+Found a bug, or something missing? Tell me in the comments or on [GitHub](https://github.com/DecardCainSuite/FreeQoL/issues).
+
+Most windows on this page are drawn from the addon's own code, with sample data.
+
+
+## Support my work
+
+I make these addons on my own and they are free. If they are useful to you and you want to help, thank you!
+
+[![Ko-fi](https://raw.githubusercontent.com/DecardCainSuite/FreeHub/main/curseforge/page/kofi.png)](https://ko-fi.com/decardcain)[![PayPal](https://raw.githubusercontent.com/DecardCainSuite/FreeHub/main/curseforge/page/paypal.png)](https://paypal.me/flocautank)
